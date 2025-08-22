@@ -18,7 +18,6 @@ class PaymentRepositoryImpl @Inject constructor(
         // Simula o resultado: 80% de chance de aprovação, 20% de chance de recusa
         val isApproved = Random.nextDouble() < 0.80
 
-        // Retorna o resultado como uma entidade de domínio
         return TransactionResult(
             amount = amount,
             isApproved = isApproved,

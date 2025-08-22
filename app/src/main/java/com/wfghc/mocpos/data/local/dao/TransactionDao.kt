@@ -12,9 +12,9 @@ interface TransactionDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertTransaction(transaction: TransactionEntity): Long
 
-//    @Query("SELECT * FROM transactions ORDER BY transactionTimestamp DESC")
+    @Query("SELECT * FROM transactions ORDER BY transactionTimestamp DESC")
     fun getAllTransactions(): Flow<List<TransactionEntity>>
 
-//    @Query("SELECT * FROM transactions WHERE id = :transactionId")
+    @Query("SELECT * FROM transactions WHERE id = :transactionId")
     suspend fun getTransactionById(transactionId: Long): TransactionEntity?
 }
