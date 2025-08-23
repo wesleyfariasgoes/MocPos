@@ -13,7 +13,7 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.MocPos">
         <activity
-            android:name=".MainActivity"
+            android:name=".presentation.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.MocPos">
             <intent-filter>

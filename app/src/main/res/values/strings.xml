@@ -43,4 +43,25 @@
         libero vel nunc consequat, quis tincidunt nisl eleifend. Cras bibendum enim a justo luctus
         vestibulum. Fusce dictum libero quis erat maximus, vitae volutpat diam dignissim.
     </string>
+
+    <!-- Nome do aplicativo (para o desafio Whitelabel) -->
+
+
+    <!-- Strings para a tela de pagamento -->
+    <string name="payment_amount_hint">Valor da Transação</string>
+    <string name="credit_button">Crédito</string>
+    <string name="debit_button">Débito</string>
+    <string name="perform_payment_button">Realizar Pagamento</string>
+    <string name="processing_payment">Processando...</string>
+    <string name="start_new_sale">Iniciar Nova Venda</string>
+
+    <!-- Strings para a tela de informações do app -->
+    <string name="app_info_version">Versão %s</string>
+    <string name="app_info_description">Este aplicativo simula um terminal de pagamentos (SmartPOS) para fins de demonstração técnica.\n\nEle foi construído utilizando as melhores práticas modernas de desenvolvimento Android, incluindo Clean Architecture, princípios SOLID, injeção de dependência com Dagger Hilt, persistência de dados com Room, e Jetpack Navigation com Fragments.\n\n© 2024 MeuAppTech. Todos os direitos reservados.</string>
+
+    <!-- Strings para títulos de dialogs (podem ser substituídas por strings dinâmicas no ViewModel) -->
+    <string name="dialog_title_approved">Sucesso!</string>
+    <string name="dialog_title_declined">Falha!</string>
+    <string name="payment_approved">Pagamento Aprovado!</string>
+    <string name="payment_declined">Pagamento Recusado!</string>
 </resources>

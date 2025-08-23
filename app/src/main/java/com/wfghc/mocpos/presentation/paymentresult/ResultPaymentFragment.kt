@@ -1,28 +1,31 @@
-package com.wfghc.mocpos.presentation
+package com.wfghc.mocpos.presentation.paymentresult
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import androidx.fragment.app.Fragment
 import androidx.navigation.fragment.findNavController
+import androidx.navigation.fragment.navArgs
 import com.wfghc.mocpos.R
-import com.wfghc.mocpos.databinding.FragmentSecondBinding
+import com.wfghc.mocpos.databinding.FragmentResultPaymentBinding
 
 class ResultPaymentFragment : Fragment() {
 
-    private var _binding: FragmentSecondBinding? = null
+    private var _binding: FragmentResultPaymentBinding? = null
 
     // This property is only valid between onCreateView and
     // onDestroyView.
     private val binding get() = _binding!!
+    // Obtém os argumentos passados para este fragmento via Safe Args
+    private val args: ResultPaymentFragmentArgs by navArgs()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
 
-        _binding = FragmentSecondBinding.inflate(inflater, container, false)
+        _binding = FragmentResultPaymentBinding.inflate(inflater, container, false)
         return binding.root
 
     }
@@ -31,7 +34,7 @@ class ResultPaymentFragment : Fragment() {
         super.onViewCreated(view, savedInstanceState)
 
         binding.buttonSecond.setOnClickListener {
-            findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
+//            findNavController().navigate(R.id.action_SecondFragment_to_FirstFragment)
         }
     }
 

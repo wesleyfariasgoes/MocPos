@@ -3,9 +3,9 @@ package com.wfghc.mocpos.domain.repository
 import com.wfghc.mocpos.domain.model.TransactionResult
 
 interface PaymentRepository {
-    suspend fun processPayment(amount: Double, paymentMethod: PaymentMethod): TransactionResult
+    suspend fun processPayment(amount: Double, paymentMethod: PaymentMethodEnum): TransactionResult
 }
 
-enum class PaymentMethod {
+enum class PaymentMethodEnum {
     CREDIT, DEBIT
 }

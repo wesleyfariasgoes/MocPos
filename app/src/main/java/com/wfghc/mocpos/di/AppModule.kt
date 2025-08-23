@@ -1,7 +1,7 @@
 package com.wfghc.mocpos.di
 
 import com.wfghc.mocpos.data.repository.PaymentRepositoryImpl
-import com.wfghc.mocpos.domain.PerformPaymentUseCase
+import com.wfghc.mocpos.domain.usecase.PerformPaymentUseCase
 import com.wfghc.mocpos.domain.repository.PaymentRepository
 import dagger.Module
 import dagger.Provides
