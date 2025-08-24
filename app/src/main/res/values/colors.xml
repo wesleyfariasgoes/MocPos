@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    # Cores base para o tema Material Design
     <color name="purple_200">#FFBB86FC</color>
     <color name="purple_500">#FF6200EE</color>
     <color name="purple_700">#FF3700B3</color>
@@ -8,10 +9,16 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
+<!--    Cor primária customizável para o desafio Whitelabel-->
+<!--    Esta é a cor que seria alterada por build flavor ou configuração remota.-->
+<!--    Atualmente definida como um roxo escuro.-->
     <color name="colorPrimaryApp">#FF673AB7</color>
-    <color name="neutral_button_text">#FF0000</color>
-    <color name="button_text">#000000</color>
 
+<!--     Cores para feedback de transação-->
     <color name="green_success">#FF4CAF50</color>
     <color name="red_error">#FFF44336</color>
+
+<!--    Cores específicas para os flavors (serão sobrescritas nos arquivos de flavor)-->
+    <color name="white_primary_theme">#FFFFFFFF</color>
+    <color name="dark_primary_theme">#FF212121</color>
 </resources>

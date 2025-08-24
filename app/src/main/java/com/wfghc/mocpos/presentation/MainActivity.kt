@@ -2,6 +2,7 @@ package com.wfghc.mocpos.presentation
 
 import android.os.Bundle
 import android.view.Menu
+import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
 import androidx.navigation.NavController
 import androidx.navigation.fragment.NavHostFragment
@@ -38,19 +39,15 @@ class MainActivity : AppCompatActivity() {
         return true
     }
 
-    /**
-     * Lida com os cliques nos itens do menu da Toolbar.
-     */
-//    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-//        return when (item.itemId) {
-////            R.id.action_info -> {
-////                // Navega para o AppInfoFragment
-////                navController.navigate(R.id.action_paymentFragment_to_appInfoFragment)
-////                true
-////            }
-//            else -> super.onOptionsItemSelected(item)
-//        }
-//    }
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        return when (item.itemId) {
+            R.id.action_info -> {
+                navController.navigate(R.id.action_paymentFragment_to_appInfoFragment)
+                true
+            }
+            else -> super.onOptionsItemSelected(item)
+        }
+    }
 
 
     override fun onSupportNavigateUp(): Boolean {

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimaryApp">#1976D2</color> <!-- Azul pastel claro para o botão principal -->
+    <color name="colorOnPrimary">@color/black</color>
+</resources>

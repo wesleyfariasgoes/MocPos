@@ -1,0 +1,37 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="16dp"
+    tools:context=".presentation.info.InfoFragment">
+
+    <TextView
+        android:id="@+id/appTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Simulador POS"
+        android:textColor="?attr/colorPrimary"
+        android:textSize="28sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/appVersion"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:text="Versão 1.0"
+        android:textColor="?android:attr/textColorSecondary"
+        android:textSize="18sp" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:lineSpacingExtra="4dp"
+        android:text="Este aplicativo simula um terminal de pagamentos (SmartPOS) para fins de demonstração técnica.\n\nEle foi construído utilizando as melhores práticas modernas de desenvolvimento Android, incluindo Clean Architecture, princípios SOLID, injeção de dependência com Dagger Hilt, persistência de dados com Room, e Jetpack Navigation com Fragments.\n\n© 2024 MeuAppTech. Todos os direitos reservados."
+        android:textSize="16sp" />
+
+</LinearLayout>

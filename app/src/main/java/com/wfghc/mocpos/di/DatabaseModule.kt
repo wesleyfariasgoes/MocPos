@@ -20,7 +20,7 @@ object DatabaseModule {
         return Room.databaseBuilder(
             context,
             AppDatabase::class.java,
-            "mock_pos_database" // Nome do banco de dados
+            "mock_pos_database"
         )
             .fallbackToDestructiveMigration()
             .build()

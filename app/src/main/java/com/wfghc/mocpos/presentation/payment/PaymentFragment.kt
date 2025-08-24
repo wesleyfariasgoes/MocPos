@@ -2,8 +2,8 @@ package com.wfghc.mocpos.presentation.payment
 
 import android.os.Bundle
 import android.text.Editable
-import android.text.InputFilter
 import android.text.TextWatcher
+import android.util.TypedValue
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -13,11 +13,11 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
+import com.example.mockpos.utils.CurrencyInputWatcher
 import com.wfghc.mocpos.R
 import com.wfghc.mocpos.databinding.FragmentPaymentBinding
 import com.wfghc.mocpos.domain.repository.PaymentMethodEnum
 import com.wfghc.mocpos.presentation.TransactionState
-import com.wfghc.mocpos.utils.MoneyInputFilter
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
@@ -29,6 +29,7 @@ class PaymentFragment : Fragment() {
     private val binding get() = _binding!!
 
     private val paymentViewModel: PaymentViewModel by viewModels()
+    private lateinit var currencyInputWatcher: CurrencyInputWatcher
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -41,7 +42,8 @@ class PaymentFragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
-        binding.amountEditText.filters = arrayOf<InputFilter>(MoneyInputFilter())
+        currencyInputWatcher = CurrencyInputWatcher(binding.amountEditText)
+        binding.amountEditText.addTextChangedListener(currencyInputWatcher)
         setupListeners()
         observeViewModel()
 
@@ -81,7 +83,7 @@ class PaymentFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             paymentViewModel.navigateToResult.collectLatest { transactionResult ->
-                val action = PaymentFragmentDirections.actionPaymentFragmentToPaymentResultFragment(
+                val action = PaymentFragmentDirections.actionPaymentFragmentToResultPaymentFragment(
                     transactionResult
                 )
                 findNavController().navigate(action)
@@ -90,11 +92,9 @@ class PaymentFragment : Fragment() {
     }
 
     private fun updateUi(uiState: PaymentUiState) {
-        if (binding.amountEditText.text.toString() != uiState.amountInput) {
-            binding.amountEditText.setText(uiState.amountInput)
-            binding.amountEditText.setSelection(uiState.amountInput.length) // Mantém o cursor no final
+        if (uiState.amountInput.isEmpty() && binding.amountEditText.text.toString().isNotEmpty()) {
+            binding.amountEditText.setText("")
         }
-
         updateMethodButtonState(
             binding.creditButton,
             uiState.selectedMethod == PaymentMethodEnum.CREDIT
@@ -108,7 +108,11 @@ class PaymentFragment : Fragment() {
 
         when (uiState.transactionState) {
             TransactionState.PROCESSING -> {
+                val typedValue = TypedValue()
                 binding.performPaymentButton.text = getString(R.string.processing_payment)
+                context?.theme?.resolveAttribute(com.google.android.material.R.attr.colorPrimary, typedValue, true)
+                val colorOnPrimary = typedValue.data
+                binding.performPaymentButton.setTextColor(colorOnPrimary)
             }
 
             else -> {
@@ -119,16 +123,25 @@ class PaymentFragment : Fragment() {
 
     private fun updateMethodButtonState(button: Button, isSelected: Boolean) {
         val context = button.context
+        val typedValue = TypedValue()
+
+        context.theme.resolveAttribute(com.google.android.material.R.attr.colorSurfaceVariant, typedValue, true)
+        val colorSurfaceVariant = typedValue.data
+
+        context.theme.resolveAttribute(com.google.android.material.R.attr.colorOnSurface, typedValue, true)
+        val colorOnSurface = typedValue.data
+
         if (isSelected) {
-            button.setBackgroundColor(ContextCompat.getColor(context, R.color.colorPrimaryApp))
-            button.setTextColor(ContextCompat.getColor(context, R.color.white))
+            context.theme.resolveAttribute(com.google.android.material.R.attr.colorPrimary, typedValue, true)
+            val colorPrimary = typedValue.data
+            context.theme.resolveAttribute(com.google.android.material.R.attr.colorOnPrimary, typedValue, true)
+            val colorOnPrimary = typedValue.data
+
+            button.setBackgroundColor(colorPrimary)
+            button.setTextColor(colorOnPrimary)
         } else {
-            button.setBackgroundColor(
-                ContextCompat.getColor(context, R.color.neutral_button_text)
-            )
-            button.setTextColor(
-                ContextCompat.getColor(context, R.color.button_text)
-            )
+            button.setBackgroundColor(colorSurfaceVariant)
+            button.setTextColor(colorOnSurface)
         }
     }
 
@@ -137,6 +150,7 @@ class PaymentFragment : Fragment() {
      */
     override fun onDestroyView() {
         super.onDestroyView()
+        _binding?.amountEditText?.removeTextChangedListener(currencyInputWatcher)
         _binding = null
     }
 }
