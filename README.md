@@ -1,5 +1,19 @@
 # MocPosApp
+
 ![Badge em Desenvolvimento](http://img.shields.io/static/v1?label=STATUS&message=%20DESENVOLVIDO&color=GREEN&style=for-the-badge)
+
+<img src="[URL_da_Imagem](https://drive.google.com/file/d/1KOGpuFt0Fwl7UtJTtFyutUUVFHqwkFU6/view?usp=sharing)" alt="Pagamento dark">
+
+<img src="[URL_da_Imagem](https://drive.google.com/file/d/1UpMCYBCD_WbSfzqDMUV1asUxm-ERjS4C/view?usp=sharing)" alt="Pagamento realizado darko">
+
+<img src="[URL_da_Imagem](https://drive.google.com/file/d/1eX_KqHJMlPiThlwcPFL5V0WPGUVtGr82/view?usp=sharing)" alt="Pagamento blue">
+
+<img src="[URL_da_Imagem](https://drive.google.com/file/d/1gS8VHXNgqCBV788_aJiU_ieEoORv2B_f/view?usp=sharing)" alt="Pagamento enable blue">
+
+<img src="[URL_da_Imagem](https://drive.google.com/file/d/1qAWVR4YCng5OUgiPo0ZH7Xz-3DeQvna9/view?usp=sharing)" alt="Resultado transação blue">
+
+
+
 Simulador de Terminal de Pagamentos (Mock POS)
 Descrição
 Este projeto é um aplicativo Android simples que simula o fluxo básico de uma transação em um terminal de pagamentos (SmartPOS). Ele demonstra o uso de tecnologias modernas do Android,
