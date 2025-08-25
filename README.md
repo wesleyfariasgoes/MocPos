@@ -2,15 +2,15 @@
 
 ![Badge em Desenvolvimento](http://img.shields.io/static/v1?label=STATUS&message=%20DESENVOLVIDO&color=GREEN&style=for-the-badge)
 
-<img src="[URL_da_Imagem](https://drive.google.com/file/d/1KOGpuFt0Fwl7UtJTtFyutUUVFHqwkFU6/view?usp=sharing)" alt="Pagamento dark">
+<img src="https://drive.google.com/file/d/1KOGpuFt0Fwl7UtJTtFyutUUVFHqwkFU6/view?usp=sharing" width="1020">
 
-<img src="[URL_da_Imagem](https://drive.google.com/file/d/1UpMCYBCD_WbSfzqDMUV1asUxm-ERjS4C/view?usp=sharing)" alt="Pagamento realizado darko">
+<img src="https://drive.google.com/file/d/1UpMCYBCD_WbSfzqDMUV1asUxm-ERjS4C/view?usp=sharing" width="1020">
 
-<img src="[URL_da_Imagem](https://drive.google.com/file/d/1eX_KqHJMlPiThlwcPFL5V0WPGUVtGr82/view?usp=sharing)" alt="Pagamento blue">
+<img src="https://drive.google.com/file/d/1eX_KqHJMlPiThlwcPFL5V0WPGUVtGr82/view?usp=sharing" width="1020">
 
-<img src="[URL_da_Imagem](https://drive.google.com/file/d/1gS8VHXNgqCBV788_aJiU_ieEoORv2B_f/view?usp=sharing)" alt="Pagamento enable blue">
+<img src="https://drive.google.com/file/d/1gS8VHXNgqCBV788_aJiU_ieEoORv2B_f/view?usp=sharing" width="1020">
 
-<img src="[URL_da_Imagem](https://drive.google.com/file/d/1qAWVR4YCng5OUgiPo0ZH7Xz-3DeQvna9/view?usp=sharing)" alt="Resultado transação blue">
+<img src="https://drive.google.com/file/d/1qAWVR4YCng5OUgiPo0ZH7Xz-3DeQvna9/view?usp=sharing" width="1020">
 
 
 
