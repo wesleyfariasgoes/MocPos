@@ -15,84 +15,63 @@ git clone[ https://github.com/SEU_USUARIO/SEU_REPOSITORIO.git](https://github.co
 O Android Studio irá automaticamente sincronizar o projeto com os arquivos Gradle. Aguarde a conclusão. Se encontrar problemas, tente File > Sync Project with Gradle Files ou execute ./gradlew clean no terminal na raiz do projeto e depois sincronize novamente.
 
 # Escolher um Flavor (Tema):
-Este projeto utiliza product flavors para demonstrar o conceito de Whitelabel. Você pode escolher entre um tema claro (pos_white) ou um tema escuro (pos_dark).
+  Este projeto utiliza product flavors para demonstrar o conceito de Whitelabel. Você pode escolher entre um tema claro (pos_white) ou um tema escuro (pos_dark).
 
-No Android Studio, vá para Build > Select Build Variant... (ou encontre a aba "Build Variants" no canto inferior esquerdo da IDE).
+  No Android Studio, vá para Build > Select Build Variant... (ou encontre a aba "Build Variants" no canto inferior esquerdo da IDE).
 
-Selecione pos_whiteDebug para o tema claro ou pos_darkDebug para o tema escuro.
+ Selecione pos_whiteDebug para o tema claro ou pos_darkDebug para o tema escuro.
 
- 
+# Camadas 
+- `Camada de Apresentação (presentation)`:
+   Contém os Fragments (PaymentFragment, ResultPaymentFragment, AppInfoFragment) e os ViewModels (PaymentViewModel, ResultPaymentViewModel).
+   Os Fragments são responsáveis por exibir a UI e coletar as interações do usuário.
+   Os ViewModels gerenciam o estado da UI (PaymentUiState, ResultPaymentUiState, TransactionState) e expõem-no através de StateFlows,
+   que são coletados pelos Fragments. Eles orquestram as operações de negócio chamando os Use Cases.
+   A navegação entre Fragments é gerenciada pelo Jetpack Navigation Component.
 
-Camadas da Aplicação:
-Camada de Apresentação (presentation):
+- `Camada de Domínio (domain)`:
+   É o coração da aplicação, contendo as regras de negócio puras.
+   Define Use Cases (PerformPaymentUseCase) que encapsulam lógicas de negócio específicas.
+   Define entidades de domínio (TransactionResult, PaymentMethod) que são agnósticas a qualquer framework Android.
+   Define interfaces de repositório (PaymentRepository), que são contratos para a camada de dados.
 
-Contém os Fragments (PaymentFragment, ResultPaymentFragment, AppInfoFragment) e os ViewModels (PaymentViewModel, ResultPaymentViewModel).
+- `Camada de Dados (data)`:
+   Responsável pela implementação das interfaces de repositório definidas na camada de Domínio.
+   Interage com fontes de dados locais (via Room Database) ou remotas (neste projeto, uma simulação).
+   Contém DAOs (TransactionDao) para operações de banco de dados e Entidades Room (TransactionEntity).
+  A implementação (PaymentRepositoryImpl) contém a lógica simulada de processamento de pagamento e persistência no Room.
 
-Os Fragments são responsáveis por exibir a UI e coletar as interações do usuário.
+# Tecnologias e Ferramentas Principais:
+ - `Kotlin`: Linguagem principal, com uso extensivo de Coroutines para assincronicidade.
+ - `Dagger Hilt`: Framework de injeção de dependência para Android, simplificando a gestão de instâncias e a testabilidade das camadas.
+ - `Jetpack Navigation Component`: Gerenciamento da navegação entre Fragments.
+ - `Room Persistence Library`: Banco de dados local SQLite para armazenar o histórico de transações.
+ - `AndroidX Lifecycle & ViewModel`: Para gerenciar o ciclo de vida dos componentes e o estado da UI.
+ - `Kotlinx Coroutines & Flow`: Para programação assíncrona e fluxo de dados reativo.
+ - `Material Design Components`: Para a construção de uma UI moderna e responsiva.
 
-Os ViewModels gerenciam o estado da UI (PaymentUiState, ResultPaymentUiState, TransactionState) e expõem-no através de StateFlows, que são coletados pelos Fragments. Eles orquestram as operações de negócio chamando os Use Cases.
+# Whitelabeling (Temas e Cores):
+  O projeto foi configurado para suportar diferentes (flavors) da aplicação, permitindo a personalização de marca:
 
-A navegação entre Fragments é gerenciada pelo Jetpack Navigation Component.
+  Product Flavors no Gradle: pos_blue (tema azul) e pos_dark (tema escuro).
 
-Camada de Domínio (domain):
+  colors.xml por Flavor: Cada flavor possui seu próprio arquivo colors.xml para sobrescrever as cores primárias (colorPrimaryApp) e de texto (colorOnPrimary), adaptando a aparência do aplicativo ao tema desejado.
 
-É o coração da aplicação, contendo as regras de negócio puras.
+  Variáveis BuildConfig: O nome de exibição do aplicativo (APP_DISPLAY_NAME) é injetado via BuildConfigField no Gradle, permitindo que cada flavor tenha um nome distinto.
 
-Define Use Cases (PerformPaymentUseCase) que encapsulam lógicas de negócio específicas.
+# Testes:
+ O projeto inclui testes unitários para garantir a corretude da lógica de negócio e de apresentação:
 
-Define entidades de domínio (TransactionResult, PaymentMethod) que são agnósticas a qualquer framework Android.
+ Testes Unitários (app/src/test/java/...):
 
-Define interfaces de repositório (PaymentRepository), que são contratos para a camada de dados.
+ PerformPaymentUseCaseTest.kt: Testa a lógica do Use Case de pagamento, verificando se ele delega corretamente ao repositório e retorna os resultados esperados.
 
-Camada de Dados (data):
+ PaymentViewModelTest.kt: Testa o ViewModel da tela de pagamento, garantindo que ele gerencia o estado da UI e as transições de estado corretamente com base nas entradas do usuário e nos resultados do Use Case.
 
-Responsável pela implementação das interfaces de repositório definidas na camada de Domínio.
 
-Interage com fontes de dados locais (via Room Database) ou remotas (neste projeto, uma simulação).
+ Ferramentas de Teste: JUnit, MockK (para mocking de dependências) e kotlinx-coroutines-test (para testar coroutines de forma determinística).
 
-Contém DAOs (TransactionDao) para operações de banco de dados e Entidades Room (TransactionEntity).
-
-A implementação (PaymentRepositoryImpl) contém a lógica simulada de processamento de pagamento e persistência no Room.
-
-Tecnologias e Ferramentas Principais:
-Kotlin: Linguagem principal, com uso extensivo de Coroutines para assincronicidade.
-
-Dagger Hilt: Framework de injeção de dependência para Android, simplificando a gestão de instâncias e a testabilidade das camadas.
-
-Jetpack Navigation Component: Gerenciamento da navegação entre Fragments.
-
-Room Persistence Library: Banco de dados local SQLite para armazenar o histórico de transações.
-
-AndroidX Lifecycle & ViewModel: Para gerenciar o ciclo de vida dos componentes e o estado da UI.
-
-Kotlinx Coroutines & Flow: Para programação assíncrona e fluxo de dados reativo.
-
-Material Design Components: Para a construção de uma UI moderna e responsiva.
-
-Whitelabeling (Temas e Cores):
-O projeto foi configurado para suportar diferentes "sabores" (flavors) da aplicação, permitindo a personalização de marca:
-
-Product Flavors no Gradle: pos_white (tema claro) e pos_dark (tema escuro).
-
-colors.xml por Flavor: Cada flavor possui seu próprio arquivo colors.xml para sobrescrever as cores primárias (colorPrimaryApp) e de texto (colorOnPrimary), adaptando a aparência do aplicativo ao tema desejado.
-
-Variáveis BuildConfig: O nome de exibição do aplicativo (APP_DISPLAY_NAME) é injetado via BuildConfigField no Gradle, permitindo que cada flavor tenha um nome distinto.
-
-Testes:
-O projeto inclui testes unitários para garantir a corretude da lógica de negócio e de apresentação:
-
-Testes Unitários (app/src/test/java/...):
-
-PerformPaymentUseCaseTest.kt: Testa a lógica do Use Case de pagamento, verificando se ele delega corretamente ao repositório e retorna os resultados esperados.
-
-PaymentViewModelTest.kt: Testa o ViewModel da tela de pagamento, garantindo que ele gerencia o estado da UI e as transições de estado corretamente com base nas entradas do usuário e nos resultados do Use Case.
-
-ResultPaymentViewModelTest.kt: Testa o ViewModel da tela de resultado, verificando se ele processa os resultados da transação e prepara os dados para exibição na UI.
-
-Ferramentas de Teste: JUnit, MockK (para mocking de dependências) e kotlinx-coroutines-test (para testar coroutines de forma determinística).
-
-Contribuição
+# Contribuição
 Contribuições são bem-vindas! Se você tiver sugestões, melhorias ou encontrar bugs, por favor, abra uma issue ou envie um pull request.
 
-Licença
-Este projeto está licenciado sob a Licença MIT. Veja o arquivo LICENSE para mais detalhes.
+ 
